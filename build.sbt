@@ -1,5 +1,6 @@
 lazy val commonSettings = Seq(
   Compile / compile / javacOptions ++= Seq("-source", "1.8", "-target", "1.8"),
+  scalacOptions ++= Seq("-release", "8"),
   libraryDependencies ++= {
     CrossVersion.partialVersion(scalaVersion.value) match {
       case Some((2, _)) =>
@@ -14,7 +15,9 @@ lazy val commonSettings = Seq(
     }
   },
   Test / fork := true,
-  resolvers ++= Resolver.sonatypeOssRepos("releases"),
+  resolvers += Resolver.sonatypeCentralSnapshots,
+  Test / scalacOptions += "-Wconf:msg=unused value of type org.scalatest.Assertion:s",
+  Test / scalacOptions += "-Wconf:msg=unused value of type org.scalatest.compatible.Assertion:s",
 )
 
 lazy val noPublishSettings =
