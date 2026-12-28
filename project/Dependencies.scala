@@ -2,15 +2,15 @@ import sbt._
 
 object Dependencies {
   object Versions {
-    val scala212 = "2.12.18"
-    val scala213 = "2.13.11"
-    val scala3 = "3.3.0"
+    val scala212 = "2.12.21"
+    val scala213 = "2.13.18"
+    val scala3 = "3.3.8"
 
     val trace4cats = "0.14.2"
 
     val http4s = "0.23.20"
 
-    val kindProjector = "0.13.2"
+    val kindProjector = "0.13.4"
     val betterMonadicFor = "0.3.1"
   }
 

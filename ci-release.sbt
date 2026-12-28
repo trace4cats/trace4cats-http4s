@@ -5,7 +5,7 @@ ThisBuild / crossScalaVersions := Seq(
   Dependencies.Versions.scala3
 )
 ThisBuild / githubWorkflowTargetTags ++= Seq("v*")
-ThisBuild / githubWorkflowJavaVersions := Seq(JavaSpec.temurin("8"), JavaSpec.temurin("17"))
+ThisBuild / githubWorkflowJavaVersions := Seq(JavaSpec.temurin("17"), JavaSpec.temurin("8"))
 
 ThisBuild / githubWorkflowBuildPreamble += WorkflowStep.Sbt(
   List("scalafmtCheckAll", "scalafmtSbtCheck"),
@@ -28,12 +28,13 @@ ThisBuild / githubWorkflowPublish := Seq(
 )
 ThisBuild / githubWorkflowPublishCond := Some("github.actor != 'mergify[bot]'")
 ThisBuild / githubWorkflowPublishPreamble += WorkflowStep.Use(
-  ref = UseRef.Public("crazy-max", "ghaction-import-gpg", "v4"),
+  ref = UseRef.Public("crazy-max", "ghaction-import-gpg", "v5"),
   id = Some("import_gpg"),
   name = Some("Import GPG key"),
-  params = Map("gpg_private_key" -> "${{ secrets.GPG_PRIVATE_KEY }}", "passphrase" -> "${{ secrets.PGP_PASS }}")
+  params = Map("gpg_private_key" -> "${{ secrets.GPG_PRIVATE_KEY }}", "passphrase" -> "${{ secrets.PGP_PASSPHRASE }}")
 )
 
+ThisBuild / sonatypeCredentialHost := xerial.sbt.Sonatype.sonatypeCentralHost
 ThisBuild / publishTo := sonatypePublishToBundle.value
 ThisBuild / versionScheme := Some("early-semver")
 
